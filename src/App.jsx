@@ -445,7 +445,7 @@ function App() {
                       {job.company} · {job.location}
                     </span>
                   </div>
-                  <span className="experience-chip">Season</span>
+                  {/*<span className="experience-chip"></span>*/}
                 </div>
                 <ul>
                   {job.bullets.map((bullet) => (
