@@ -1,0 +1,35 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="40" fill="url(#bg)"/>
+  <rect x="60" y="60" width="1080" height="600" rx="30" fill="rgba(255,248,242,0.82)" stroke="rgba(255,255,255,0.5)"/>
+  <rect x="100" y="108" width="220" height="504" rx="24" fill="rgba(255,255,255,0.72)"/>
+  <rect x="348" y="108" width="752" height="124" rx="24" fill="url(#hero)"/>
+  <rect x="348" y="258" width="236" height="164" rx="22" fill="rgba(255,255,255,0.78)"/>
+  <rect x="606" y="258" width="236" height="164" rx="22" fill="rgba(255,255,255,0.78)"/>
+  <rect x="864" y="258" width="236" height="164" rx="22" fill="rgba(255,255,255,0.78)"/>
+  <rect x="348" y="448" width="752" height="164" rx="24" fill="rgba(255,255,255,0.72)"/>
+  <rect x="136" y="148" width="148" height="44" rx="22" fill="#A45634"/>
+  <rect x="136" y="226" width="120" height="18" rx="9" fill="rgba(32,24,15,0.14)"/>
+  <rect x="136" y="258" width="92" height="18" rx="9" fill="rgba(32,24,15,0.09)"/>
+  <rect x="136" y="320" width="140" height="18" rx="9" fill="rgba(32,24,15,0.14)"/>
+  <rect x="136" y="352" width="110" height="18" rx="9" fill="rgba(32,24,15,0.09)"/>
+  <circle cx="1040" cy="170" r="58" fill="rgba(255,255,255,0.28)"/>
+  <path d="M994 171H1086" stroke="white" stroke-width="12" stroke-linecap="round"/>
+  <path d="M1018 143L1040 120L1066 145" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="382" y="292" width="168" height="18" rx="9" fill="rgba(32,24,15,0.12)"/>
+  <rect x="382" y="326" width="112" height="52" rx="18" fill="#EDC2AA"/>
+  <rect x="640" y="292" width="168" height="18" rx="9" fill="rgba(32,24,15,0.12)"/>
+  <rect x="640" y="326" width="112" height="52" rx="18" fill="#D8E1B4"/>
+  <rect x="898" y="292" width="168" height="18" rx="9" fill="rgba(32,24,15,0.12)"/>
+  <rect x="898" y="326" width="112" height="52" rx="18" fill="#D8D2EE"/>
+  <path d="M392 528C430 486 484 472 542 490C596 508 632 548 688 552C746 556 790 510 842 496C894 482 952 492 1012 550" stroke="#A45634" stroke-width="10" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3E2D4"/>
+      <stop offset="1" stop-color="#F8F1E7"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="348" y1="108" x2="1100" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BF734A"/>
+      <stop offset="1" stop-color="#E4B485"/>
+    </linearGradient>
+  </defs>
+</svg>

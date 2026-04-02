@@ -1,0 +1,30 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="40" fill="url(#bg)"/>
+  <rect x="70" y="70" width="1060" height="580" rx="32" fill="rgba(249,247,253,0.86)" stroke="rgba(255,255,255,0.52)"/>
+  <rect x="112" y="112" width="976" height="96" rx="28" fill="url(#hero)"/>
+  <rect x="112" y="238" width="250" height="370" rx="28" fill="rgba(255,255,255,0.78)"/>
+  <rect x="392" y="238" width="310" height="370" rx="28" fill="rgba(255,255,255,0.74)"/>
+  <rect x="732" y="238" width="356" height="172" rx="28" fill="rgba(255,255,255,0.74)"/>
+  <rect x="732" y="436" width="356" height="172" rx="28" fill="rgba(255,255,255,0.74)"/>
+  <circle cx="992" cy="160" r="42" fill="rgba(255,255,255,0.22)"/>
+  <path d="M978 152C978 140 987 130 1000 130C1012 130 1022 140 1022 152C1022 164 1012 174 1000 174C987 174 978 164 978 152Z" fill="white"/>
+  <path d="M968 192C968 176 982 164 1000 164C1018 164 1032 176 1032 192V196H968V192Z" fill="white"/>
+  <rect x="146" y="278" width="168" height="18" rx="9" fill="rgba(32,24,15,0.12)"/>
+  <rect x="146" y="320" width="182" height="70" rx="22" fill="#DCD7F1"/>
+  <rect x="426" y="286" width="108" height="108" rx="54" fill="#BAAEE6"/>
+  <rect x="564" y="286" width="96" height="16" rx="8" fill="rgba(32,24,15,0.12)"/>
+  <rect x="564" y="318" width="118" height="16" rx="8" fill="rgba(32,24,15,0.08)"/>
+  <rect x="564" y="370" width="90" height="44" rx="16" fill="#CDC4EB"/>
+  <path d="M774 372H1042" stroke="#7A6EAF" stroke-width="10" stroke-linecap="round"/>
+  <path d="M774 526C802 490 842 470 886 470C936 470 970 504 1010 512C1038 518 1056 508 1070 496" stroke="#7A6EAF" stroke-width="10" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7E2F1"/>
+      <stop offset="1" stop-color="#F4F1F9"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="112" y1="112" x2="1088" y2="208" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B7FC1"/>
+      <stop offset="1" stop-color="#C8C0E7"/>
+    </linearGradient>
+  </defs>
+</svg>
