@@ -139,13 +139,33 @@ footer h2 { font-size: clamp(4rem, 10vw, 10rem); }
   from { clip-path: inset(0 0 100% 0); }
   to { clip-path: inset(-10% 0 -10% 0); }
 }
+.motion-toggle, .scroll-progress { display: none; }
+@keyframes photo-drift {
+  from { translate: 0 0; rotate: 0deg; }
+  to { translate: 2px -7px; rotate: 1.4deg; }
+}
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress { display: block; position: fixed; inset: 0 0 auto; height: 3px; z-index: 5; background: var(--copper); transform-origin: left; pointer-events: none; animation: reading-progress linear both; animation-timeline: scroll(root); }
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .cover h1, .arrived:not(.intro), details[open] .work-detail { animation: enter .7s cubic-bezier(.2,.7,.2,1) both; }
   .role { animation: enter .8s .12s both; }
-  .side-frame, .commencement-print { animation: settle-print .65s cubic-bezier(.18,.8,.25,1) backwards; }
-  .side-frame:nth-child(2n) { animation-delay: .12s; }
-  .side-frame:nth-child(3n) { animation-delay: .24s; }
-  .commencement-print { animation-delay: .32s; }
+  .side-frame, .commencement-print {
+    animation: settle-print .65s var(--entrance, 0s) cubic-bezier(.18,.8,.25,1) backwards,
+      photo-drift var(--cycle, 4.2s) .95s ease-in-out infinite alternate;
+  }
+  .side-frame:nth-child(2n) { --entrance: .12s; --cycle: 3.1s; }
+  .side-frame:nth-child(3n) { --entrance: .24s; --cycle: 5.4s; }
+  .commencement-print { --entrance: .32s; --cycle: 6s; }
+  .cover[data-paused="true"] :is(.side-frame, .commencement-print) { animation-play-state: paused; opacity: 1; animation-fill-mode: none; }
+  .motion-toggle { display: block; position: absolute; bottom: 1%; right: 3%; padding: .4rem .7rem; border: 1px solid #ffffff50; border-radius: 2rem; background: var(--navy); color: var(--ivory); font: inherit; font-size: .75rem; cursor: pointer; }
+  .columns article.arrived:nth-child(even), .job.arrived:nth-child(even) { animation-delay: .1s; }
   .intro.arrived h2 { animation: uncover-heading .65s ease-out both; }
   .intro.arrived .intro-lead { animation: enter .6s .08s backwards; }
   .intro.arrived .intro-story { animation: enter .65s .18s backwards; }

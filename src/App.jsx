@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const experience = [
   {
@@ -154,6 +154,7 @@ function GlobeMark() {
 }
 
 function App() {
+  const [photosPaused, setPhotosPaused] = useState(false);
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -163,13 +164,14 @@ function App() {
         }
       }
     });
-    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    document.querySelectorAll(".reveal, .job, .columns article").forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
 
   return (
     <>
-      <header className="cover" id="home">
+      <div className="scroll-progress" aria-hidden="true" />
+      <header className="cover" id="home" data-paused={photosPaused}>
         <nav aria-label="Primary navigation">
           <a className="signature" href="#home">
             <svg className="signature-mark" aria-hidden="true" viewBox="0 0 60 40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -193,6 +195,9 @@ function App() {
           <h1>Aakash Varma</h1>
           <p className="role">AI Forward Deployed Engineer</p>
         </div>
+        <button className="motion-toggle" type="button" onClick={() => setPhotosPaused(paused => !paused)}>
+          {photosPaused ? "Resume photo motion" : "Pause photo motion"}
+        </button>
       </header>
       <main>
         <section id="about" className="wrap intro reveal">
