@@ -2,15 +2,15 @@ import { useEffect } from "react";
 
 const experience = [
   {
-    company: "EduTrend (Quanticore LLC)",
-    role: "Backend Engineer & AI Features Intern",
-    location: "Remote",
+    company: "DXC Technology",
+    role: "AI Forward Deployed Engineer",
+    location: "New Jersey",
     period: "Mar 2026 - Present",
     bullets: [
-      "Architected multi-tenant backend services in Node.js and TypeScript with GraphQL, designing scalable schema structures and access patterns that preserved tenant isolation.",
-      "Integrated the OpenAI API into the Node.js architecture to create generative AI-powered user interactions while maintaining reliability and observability at scale.",
-      "Implemented JWT and RBAC-based authentication and authorization, enforcing secure access across tenant boundaries.",
-      "Collaborated with product and design teams to ship course features and AI-assisted workflows to production with faster release cadence.",
+      "Connected COBOL mainframes to enterprise applications through a Kafka, FastAPI, and LangGraph sidecar.",
+      "Used Claude 3.5 Sonnet function calling to translate fixed-width records into REST and GraphQL responses with pipeline execution under 100 ms.",
+      "Built agents that use Qdrant and Snowflake to enrich financial transactions, detect anomalies, and score risk.",
+      "Masked sensitive data locally with NeMo Guardrails, routed high-risk cases to human reviewers, and traced decisions with LangSmith and OpenTelemetry.",
     ],
   },
   {
@@ -19,9 +19,9 @@ const experience = [
     location: "Mumbai, India",
     period: "Jan 2024 - Jul 2024",
     bullets: [
-      "Led a team of 8 engineers across frontend and backend disciplines, set technical direction, and delivered an enterprise insurance platform for ICICI Bank and Future Generali.",
+      "Led a team of 8 engineers across frontend and backend disciplines, set technical direction, and delivered an enterprise insurance platform for ICICI Bank and Future Generali, improving delivery speed by 30%.",
       "Defined system architecture across microservice boundaries, API contracts, and CI/CD workflows using Jenkins and Docker, reducing deployment time by 40%.",
-      "Redesigned MongoDB indexing strategies and query patterns, cutting API response latency by 30–40% across high-traffic endpoints.",
+      "Redesigned MongoDB indexing strategies and query patterns, cutting API response latency by 40% across high-traffic endpoints.",
       "Championed AI-assisted development with Cursor AI and mentored engineers on TypeScript migration and reusable component patterns.",
       "Partnered with product managers and senior stakeholders to prioritize the roadmap, delegate work, and keep delivery on track under tight deadlines.",
     ],
@@ -43,34 +43,12 @@ const experience = [
     company: "City And Talent",
     role: "Backend Developer",
     location: "Mumbai, India",
-    period: "Sep 2021 - Jul 2022",
+    period: "Aug 2020 - Jul 2022",
     bullets: [
-      "Designed RESTful CRUD APIs with Node.js, Express, and MongoDB powering 10+ tourism platforms using API-first design principles and robust data modeling.",
-      "Built reusable backend modules that supported faster multi-project delivery and more consistent integrations.",
-      "Collaborated with frontend engineers on API integration, conducted peer code reviews, and authored Swagger documentation.",
-      "Improved cross-team velocity by reducing integration bugs and keeping service behavior well-documented and reliable.",
-    ],
-  },
-  {
-    company: "City And Talent",
-    role: "Backend Developer Intern",
-    location: "Mumbai, India",
-    period: "Feb 2021 - Aug 2021",
-    bullets: [
-      "Built and maintained RESTful API endpoints with Node.js, Express, and MongoDB, improving data retrieval speed and enabling new tourism platform features.",
-      "Supported backend integration by conducting Postman tests, creating API documentation, and debugging across multiple services.",
-      "Reduced integration errors and accelerated rollout by improving API reliability and service-level consistency.",
-    ],
-  },
-  {
-    company: "City And Talent",
-    role: "Frontend Developer Intern",
-    location: "Mumbai, India",
-    period: "Aug 2020 - Feb 2021",
-    bullets: [
-      "Developed responsive UI components with HTML5, CSS3, JavaScript, and TypeScript for tourism-focused web applications.",
-      "Collaborated with backend developers to integrate REST APIs using Angular and streamline data rendering across screens.",
-      "Wrote unit tests with TDD practices and used Git-based workflows to reduce frontend bugs and smooth sprint deliveries.",
+      "Built 15+ REST endpoints for 10+ tourism platforms with Node.js, Express, and MongoDB, improving retrieval performance by 35%.",
+      "Implemented role-based access with JWT and optimized MongoDB indexes to reduce database load by 40%.",
+      "Built Angular components using TypeScript and test-driven development, reducing frontend defects by 40%.",
+      "Standardized Swagger documentation, ESLint checks, and Postman tests, cutting integration errors by 25%.",
     ],
   },
 ];
@@ -86,7 +64,7 @@ const projects = [
     accent: "accent-blue",
     impact: [
       "Designed a distributed microservices backend using Node.js and PostgreSQL with Docker containerization and Jenkins CI/CD.",
-      "Built an AI-native product discovery layer using LangChain and vector similarity search with Pinecone or Weaviate.",
+      "Built an AI-native product discovery layer using a LangChain RAG pipeline and vector similarity search with Pinecone or Weaviate.",
       "Structured the platform around scalable supplier, catalog, and order workflows for production-grade B2B operations.",
     ],
   },
@@ -142,107 +120,12 @@ const achievements = [
 ];
 
 const skillLanes = [
-  {
-    title: "Languages & Frontend",
-    items: [
-      "JavaScript (ES6+)",
-      "TypeScript",
-      "Python",
-      "Java",
-      "React.js",
-      "Next.js",
-      "Redux",
-      "Angular",
-      "RxJS",
-      "HTML5",
-      "CSS3",
-    ],
-  },
-  {
-    title: "Backend & API Design",
-    items: [
-      "Node.js",
-      "Express",
-      "NestJS",
-      "GraphQL",
-      "REST APIs",
-      "gRPC",
-      "WebSockets",
-      "API-first design",
-      "Swagger/OpenAPI",
-    ],
-  },
-  {
-    title: "Distributed Systems & Pipelines",
-    items: [
-      "Microservices",
-      "Event-driven architecture",
-      "Apache Kafka",
-      "RabbitMQ",
-      "AWS SQS",
-      "Socket.IO",
-    ],
-  },
-  {
-    title: "Databases & Modeling",
-    items: [
-      "PostgreSQL",
-      "MongoDB",
-      "Redis",
-      "SQL",
-      "Prisma",
-      "TypeORM",
-      "Sequelize",
-    ],
-  },
-  {
-    title: "Cloud & DevOps",
-    items: [
-      "AWS EC2",
-      "AWS S3",
-      "AWS Lambda",
-      "AWS SQS",
-      "Docker",
-      "Kubernetes",
-      "Helm",
-      "Jenkins",
-      "CI/CD",
-      "Serverless",
-      "Git",
-    ],
-  },
-  {
-    title: "AI & Generative AI",
-    items: [
-      "OpenAI API",
-      "LangChain",
-      "Hugging Face",
-      "Scikit-learn",
-      "Vector search",
-      "GitHub Copilot",
-      "Cursor AI",
-      "Codex",
-    ],
-  },
-  {
-    title: "Testing & Observability",
-    items: [
-      "Jest",
-      "Mocha",
-      "Cypress",
-      "Playwright",
-      "TDD",
-      "JWT",
-      "OAuth 2.0",
-      "RBAC",
-      "OpenID Connect",
-      "Datadog",
-      "Grafana",
-      "Sentry",
-      "Postman",
-      "Apollo GraphQL",
-    ],
-  }
+  { title: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL", "COBOL", "HTML5", "CSS3"] },
+  { title: "AI Systems & LLMOps", items: ["LangGraph", "Multi-agent orchestration", "NeMo Guardrails", "Claude 3.5 Sonnet", "Function calling", "RAG", "LangSmith", "OpenTelemetry", "Prompt engineering"] },
+  { title: "Vector & Data Stores", items: ["Qdrant", "Snowflake", "MongoDB", "Redis"] },
+  { title: "Backend & Integration", items: ["FastAPI", "Node.js", "Express", "REST APIs", "GraphQL", "Microservices", "Apache Kafka", "JWT", "RBAC"] },
+  { title: "Frontend", items: ["Angular", "Web Components", "RxJS", "Responsive design"] },
+  { title: "Delivery & Testing", items: ["Docker", "Jenkins", "Git", "Postman", "Swagger/OpenAPI", "TDD", "ESLint", "Cursor AI"] },
 ];
 
 const education = [
@@ -303,7 +186,7 @@ function App() {
           <span className="brand-mark">AV</span>
           <span className="brand-copy">
             <strong>Aakash Varma</strong>
-            <small>Engineering Leader | AI-Native Systems | Scalable APIs & Platforms</small>
+            <small>AI Forward Deployed Engineer</small>
           </span>
         </a>
 
@@ -328,25 +211,17 @@ function App() {
       <main className="page-frame">
         <section id="hero" className="hero-stage reveal-block is-visible">
           <div className="hero-copy">
-            <p className="kicker">Engineering Leader</p>
+            <p className="kicker">AI Forward Deployed Engineer</p>
             <h1>
-              BUILDING SCALABLE
+              CONNECTING AI
               <br />
-              AI-NATIVE
-              <br />
-              SYSTEMS THAT SHIP
-              <br />
-              CLEAN.
+              TO LEGACY SYSTEMS.
             </h1>
             <p className="hero-text">
-              Engineering leader and systems architect with 5+ years building scalable,
-              AI-native full-stack and distributed systems using JavaScript/TypeScript,
-              React, Node.js, GraphQL, and event-driven backend patterns.
+              I build full-stack platforms, event-driven integrations, and multi-agent LLM pipelines. At DXC Technology, I connect COBOL mainframes to modern applications with Kafka, FastAPI, and LangGraph.
             </p>
             <p className="hero-text hero-text-secondary">
-              I lead cross-functional teams, set technical direction, and ship
-              production-grade APIs, generative AI features, and cloud-native
-              platforms with a focus on quality, reliability, and measurable impact.
+              My work on financial transactions combines local data masking, human review, and tracing so teams can follow each decision.
             </p>
             <div className="hero-actions">
               <a className="primary-button" href="#projects">
@@ -365,9 +240,9 @@ function App() {
               </a>
             </div>
             <div className="hero-meta">
-              <span>Jersey City, NJ</span>
-              <span>551-344-9374</span>
-              <a href="mailto:varmaaakash2@gmail.com">varmaaakash2@gmail.com</a>
+              <span>New Jersey | Open to relocation</span>
+              <span>201-431-5828</span>
+              <a href="mailto:aakash.v@itjobinbox.com">aakash.v@itjobinbox.com</a>
               <a href="https://www.linkedin.com/in/varmaaakash2/" target="_blank" rel="noreferrer">
                 LinkedIn
               </a>
@@ -393,13 +268,13 @@ function App() {
           </article>
           <article className="score-card score-card-compact">
             <p>Experience</p>
-            <strong>5+ years</strong>
+            <strong>4.4+ years</strong>
             <span>Building and leading real-world engineering systems</span>
           </article>
           <article className="score-card score-card-compact">
             <p>Stack</p>
-            <strong>Node.js, TypeScript</strong>
-            <span>React, GraphQL, Kafka, PostgreSQL, MongoDB</span>
+            <strong>Python, TypeScript</strong>
+            <span>FastAPI, LangGraph, Kafka, Qdrant, Snowflake</span>
           </article>
           <article className="score-card score-card-compact">
             <p>Leadership</p>
@@ -408,8 +283,8 @@ function App() {
           </article>
           <article className="score-card score-card-compact">
             <p>Impact</p>
-            <strong>40% faster deployment</strong>
-            <span>30–40% faster APIs and stronger delivery through platform architecture and CI/CD</span>
+            <strong>40% shorter deployment cycles</strong>
+            <span>40% lower API latency after redesigning MongoDB indexes and queries</span>
           </article>
           {/*<article className="score-card score-card-main score-card-wide">*/}
           {/*  <p>Currently Working On</p>*/}
@@ -547,13 +422,13 @@ function App() {
         <section id="contact" className="contact-finale reveal-block">
           <div className="contact-copy">
             <p className="kicker">Final frame</p>
-            <h2>Let&apos;s build scalable systems that actually ship.</h2>
+            <h2>Get in touch</h2>
             <p>
-              Open to backend, full-stack, and platform engineering roles. I&apos;m especially interested in high-impact teams working on real-world scalable systems.
+              I&apos;m open to AI forward deployed engineering opportunities and relocation.
             </p>
           </div>
           <div className="contact-actions">
-            <a className="primary-button" href="mailto:varmaaakash2@gmail.com">
+            <a className="primary-button" href="mailto:aakash.v@itjobinbox.com">
               Email Me
             </a>
             <a
