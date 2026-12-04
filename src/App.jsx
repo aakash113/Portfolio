@@ -143,314 +143,84 @@ const education = [
   },
 ];
 
+function GlobeMark() {
+  return (
+    <svg className="globe-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <ellipse cx="12" cy="12" rx="4" ry="9" />
+      <path d="M3 12h18" />
+    </svg>
+  );
+}
+
 function App() {
   useEffect(() => {
-    const root = document.documentElement;
-
-    const onScroll = () => {
-      const y = window.scrollY || 0;
-      root.style.setProperty("--hero-shift", `${Math.min(y * 0.06, 30)}px`);
-      root.style.setProperty("--card-shift", `${Math.min(y * 0.028, 18)}px`);
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-          }
-        });
-      },
-      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" },
-    );
-
-    document.querySelectorAll(".reveal-block").forEach((el) => observer.observe(el));
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      observer.disconnect();
-    };
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("arrived");
+          observer.unobserve(entry.target);
+        }
+      }
+    });
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="app-shell">
-      <div className="ambient ambient-red" />
-      <div className="ambient ambient-white" />
-      <div className="ambient ambient-dark" />
-
-      <header className="topbar reveal-block is-visible">
-        <a className="brand-lockup" href="#hero">
-          <span className="brand-mark">AV</span>
-          <span className="brand-copy">
-            <strong>Aakash Varma</strong>
-            <small>AI Forward Deployed Engineer</small>
-          </span>
-        </a>
-
-        <nav className="nav-links" aria-label="Primary">
-          <a href="#hero">Home</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#trophy-room">Trophy Room</a>
-          <a href="#contact">Contact</a>
+    <>
+      <header className="cover" id="home">
+        <nav aria-label="Primary navigation">
+          <a className="signature" href="#home">
+            <svg className="signature-mark" aria-hidden="true" viewBox="0 0 60 40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 34C12 32 21 10 30 5c3-2 1 8-1 15s-4 14-1 14c4 0 11-13 15-17-2 6-3 12 0 12 4 0 8-9 13-9" />
+              <path d="M9 25c9-4 21-6 30-5" />
+            </svg>
+            Aakash Varma
+          </a>
+          <div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
         </nav>
-
-        <a
-          className="ghost-button"
-          href="https://github.com/aakash113"
-          target="_blank"
-          rel="noreferrer"
-        >
-          GitHub
-        </a>
+        <div className="portrait"><img src="/assets/graduation-photo.jpg" alt="Aakash Varma at graduation" /></div>
+        <img className="commencement-print" src="/assets/pace-commencement.jpg" alt="Aakash holding his diploma at Pace University commencement" />
+        <div className="side-prints" aria-hidden="true">
+          {[5774, 7253, 6356, 5563, 1041, 3510].map(id => (
+            <span key={id} className="side-frame"><img src={`/assets/IMG_${id}.jpg`} alt="" decoding="async" /></span>
+          ))}
+          <span className="side-frame"><img src="/assets/winter-portrait.jpg" alt="" decoding="async" /></span>
+        </div>
+        <div className="location"><GlobeMark /><span>Based in<br />New Jersey</span></div>
+        <div className="hero-caption">
+          <h1>Aakash Varma</h1>
+          <p className="role">AI Forward Deployed Engineer</p>
+        </div>
       </header>
-
-      <main className="page-frame">
-        <section id="hero" className="hero-stage reveal-block is-visible">
-          <div className="hero-copy">
-            <p className="kicker">AI Forward Deployed Engineer</p>
-            <h1>
-              CONNECTING AI
-              <br />
-              TO LEGACY SYSTEMS.
-            </h1>
-            <p className="hero-text">
-              I build full-stack platforms, event-driven integrations, and multi-agent LLM pipelines. At DXC Technology, I connect COBOL mainframes to modern applications with Kafka, FastAPI, and LangGraph.
-            </p>
-            <p className="hero-text hero-text-secondary">
-              My work on financial transactions combines local data masking, human review, and tracing so teams can follow each decision.
-            </p>
-            <div className="hero-actions">
-              <a className="primary-button" href="#projects">
-                View Projects
-              </a>
-              <a className="primary-button" href="/assets/resume.pdf" target="_blank" rel="noreferrer">
-                View Resume
-              </a>
-              <a
-                className="primary-button"
-                href="https://github.com/aakash113"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View GitHub
-              </a>
-            </div>
-            <div className="hero-meta">
-              <span>New Jersey | Open to relocation</span>
-              <span>201-431-5828</span>
-              <a href="mailto:aakash.v@itjobinbox.com">aakash.v@itjobinbox.com</a>
-              <a href="https://www.linkedin.com/in/varmaaakash2/" target="_blank" rel="noreferrer">
-                LinkedIn
-              </a>
-            </div>
-          </div>
-
-          <aside className="hero-poster">
-            <div className="poster-image">
-              <img src="/assets/graduation-photo.jpg" alt="Aakash Varma" />
-            </div>
-            {/*<div className="poster-caption">*/}
-            {/*  <div>Featured profile</div>*/}
-            {/*  <strong>Backend systems, CI/CD, product delivery</strong>*/}
-            {/*</div>*/}
-          </aside>
+      <main>
+        <section id="about" className="wrap intro reveal">
+          <div><h2>About</h2><p className="intro-lead">I connect legacy systems to modern AI applications.</p></div>
+          <div className="intro-story">
+          <p>At DXC Technology, I use Kafka and FastAPI to connect COBOL mainframes to modern applications. I build agents with LangGraph to check financial transactions for anomalies and flag high-risk cases for human review.</p>
+          <p>Earlier, I led eight engineers building an insurance platform for ICICI Bank and Future Generali. We cut deployment cycle time by 40%, and I redesigned MongoDB indexes to reduce API latency by 40%.</p>
+          <a className="pill" href="/assets/resume.pdf" target="_blank" rel="noreferrer">View résumé ↗</a></div>
         </section>
-
-        <section className="score-deck reveal-block">
-          <article className="score-card score-card-main score-card-primary">
-            <p>AI-Native Systems Leadership</p>
-            <h2>Designing scalable APIs, distributed services, and production-ready AI experiences.</h2>
-            <span>Technical direction across backend platforms, developer workflows, and customer-facing product delivery.</span>
-          </article>
-          <article className="score-card score-card-compact">
-            <p>Experience</p>
-            <strong>4.4+ years</strong>
-            <span>Building and leading real-world engineering systems</span>
-          </article>
-          <article className="score-card score-card-compact">
-            <p>Stack</p>
-            <strong>Python, TypeScript</strong>
-            <span>FastAPI, LangGraph, Kafka, Qdrant, Snowflake</span>
-          </article>
-          <article className="score-card score-card-compact">
-            <p>Leadership</p>
-            <strong>Led 8 engineers</strong>
-            <span>Technical direction, mentoring, roadmap execution</span>
-          </article>
-          <article className="score-card score-card-compact">
-            <p>Impact</p>
-            <strong>40% shorter deployment cycles</strong>
-            <span>40% lower API latency after redesigning MongoDB indexes and queries</span>
-          </article>
-          {/*<article className="score-card score-card-main score-card-wide">*/}
-          {/*  <p>Currently Working On</p>*/}
-          {/*  <h2>BulkCart and scalable CI/CD-driven product delivery.</h2>*/}
-          {/*  <span>Building production-oriented commerce systems and backend workflows that are designed to scale cleanly.</span>*/}
-          {/*</article>*/}
+        <section id="work" className="wrap section">
+          <h2>Selected work</h2>
+          {projects.map((project) => (
+            <details className="work reveal" key={project.name}>
+              <summary><img src={project.image} alt="" loading="lazy" /><strong>{project.name.split(" - ")[0]}</strong><small>{project.genre}</small><span className="plus" aria-hidden="true">+</span></summary>
+              <div className="work-detail"><p>{project.summary}</p><ul>{project.impact.map(point => <li key={point}>{point}</li>)}</ul><a className="pill" href={project.repo} target="_blank" rel="noreferrer">GitHub repository ↗</a></div>
+            </details>
+          ))}
         </section>
-
-        <section id="projects" className="cinema-grid reveal-block">
-          <div className="section-heading">
-            <p className="kicker">Featured drops</p>
-            <h2>Projects lineup built around systems, AI, and scale.</h2>
-          </div>
-          <div className="project-showcase">
-            {projects.map((project, index) => (
-              <article className={`project-tile ${project.accent}`} key={project.name}>
-                <a href={project.repo} target="_blank" rel="noreferrer" className="project-shot">
-                  <img src={project.image} alt={`${project.name} screenshot`} />
-                </a>
-                <div className="project-overlay">
-                  <div>
-                    <p className="project-genre">
-                      {String(index + 1).padStart(2, "0")} / {project.genre}
-                    </p>
-                    <h3>{project.name}</h3>
-                  </div>
-                  <p>{project.summary}</p>
-                  <ul className="project-impact">
-                    {project.impact.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                  <div className="tile-actions">
-                    <a href={project.repo} target="_blank" rel="noreferrer" className="primary-button">
-                      View Repo
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+        <section id="experience" className="wrap section">
+          <h2>Experience</h2>
+          {experience.map(job => <details key={job.company} className="job"><summary><small>{job.period}</small><div><strong>{job.company}</strong><p>{job.role} · {job.location}</p></div><span className="plus" aria-hidden="true">+</span></summary><ul>{job.bullets.map(point => <li key={point}>{point}</li>)}</ul></details>)}
         </section>
-
-        <section id="experience" className="sports-layout reveal-block">
-          <div className="section-heading">
-            <p className="kicker">Career board</p>
-            <h2>Experience across engineering leadership, platform architecture, and product delivery.</h2>
-          </div>
-
-          <div className="experience-board">
-            {experience.map((job) => (
-              <article className="experience-card" key={`${job.company}-${job.period}`}>
-                <div className="experience-header">
-                  <div>
-                    <p className="experience-label">{job.period}</p>
-                    <h3>{job.role}</h3>
-                    <span>
-                      {job.company} · {job.location}
-                    </span>
-                  </div>
-                  {/*<span className="experience-chip"></span>*/}
-                </div>
-                <ul>
-                  {job.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="mixed-zone reveal-block">
-          <div className="skills-stage">
-          <div className="section-heading">
-            <p className="kicker">Skill lanes</p>
-            <h2>The technical stack behind the build.</h2>
-          </div>
-            <div className="skill-lanes">
-              {skillLanes.map((lane) => (
-                <article className="skill-lane" key={lane.title}>
-                  <h3>{lane.title}</h3>
-                  <div className="chip-track">
-                    {lane.items.map((item) => (
-                      <span className="skill-pill" key={item}>
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div id="trophy-room" className="trophy-stage">
-            <div className="section-heading">
-              <p className="kicker">Trophy room</p>
-              <h2>Leadership, discipline, and competitive edge.</h2>
-            </div>
-            <div className="trophy-video">
-              <video src="/assets/achievement-video.mp4" autoPlay muted loop playsInline controls />
-            </div>
-            <p className="trophy-note">
-              These experiences shape how I approach engineering - discipline,
-              execution, and consistency.
-            </p>
-            <div className="trophy-grid">
-              {achievements.map((achievement) => (
-                <article className="trophy-card" key={achievement}>
-                  <span className="trophy-icon">+</span>
-                  <p>{achievement}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="education-banner reveal-block">
-          <div className="section-heading">
-            <p className="kicker">Academics</p>
-            {/*<h2>Education presented as part of the story, not a separate table.</h2>*/}
-          </div>
-          <div className="education-track">
-            {education.map((item) => (
-              <article className="education-tile" key={item.school}>
-                <h3>{item.school}</h3>
-                <p>{item.degree}</p>
-                <span>{item.meta}</span>
-                <strong>{item.extra}</strong>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="contact" className="contact-finale reveal-block">
-          <div className="contact-copy">
-            <p className="kicker">Final frame</p>
-            <h2>Get in touch</h2>
-            <p>
-              I&apos;m open to AI forward deployed engineering opportunities and relocation.
-            </p>
-          </div>
-          <div className="contact-actions">
-            <a className="primary-button" href="mailto:aakash.v@itjobinbox.com">
-              Email Me
-            </a>
-            <a
-              className="ghost-button"
-              href="https://github.com/aakash113"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
-            <a
-              className="ghost-button"
-              href="https://www.linkedin.com/in/varmaaakash2/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              LinkedIn
-            </a>
-          </div>
-        </section>
+        <section className="wrap section"><h2>Technical skills</h2><div className="columns">{skillLanes.map(lane => <article key={lane.title}><h3>{lane.title}</h3><p>{lane.items.join(" · ")}</p></article>)}</div></section>
+        <section className="wrap section"><h2>Education</h2><div className="columns">{education.map(item => <article key={item.school}><h3>{item.school}</h3><p>{item.degree}<br />{item.meta} · {item.extra}</p></article>)}</div></section>
+        <section id="trophy-room" className="wrap section personal"><div><h2>Beyond engineering</h2><ul>{achievements.map(item => <li key={item}>{item}</li>)}</ul></div><video src="/assets/achievement-video.mp4" controls playsInline preload="metadata" aria-label="Personal achievements" /></section>
       </main>
-    </div>
+      <footer id="contact"><div className="wrap"><p className="label relocation"><GlobeMark />Open to relocation</p><h2>Get in touch<span>.</span></h2><a className="email" href="mailto:aakash.v@itjobinbox.com">aakash.v@itjobinbox.com ↗</a><div className="footer-links"><a href="tel:+12014315828">201-431-5828</a><a href="https://github.com/aakash113">GitHub ↗</a><a href="https://www.linkedin.com/in/varmaaakash2/">LinkedIn ↗</a><a href="https://www.instagram.com/aakash_113">Instagram ↗</a><a href="#home">Back to top ↑</a></div></div></footer>
+    </>
   );
 }
 
